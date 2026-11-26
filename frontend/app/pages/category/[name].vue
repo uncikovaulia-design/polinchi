@@ -1,6 +1,5 @@
 <template>
   <div class="polinchi-shop">
-    <!-- ШАПКА (вставь сюда свою шапку из index.vue) -->
     <header class="border-bottom bg-white">
        <div class="container py-3 d-flex justify-content-between align-items-center">
         <!-- Локация -->
@@ -111,7 +110,7 @@ const route = useRoute()
 const categoryName = ref(decodeURIComponent(route.params.name))
 
 // Делаем запрос
-const { data, pending } = await useFetch('http://127.0.0.1:8000/api/posts/', {
+const { data, pending } = await useFetch('https://polinchi-backend.onrender.com/api/posts/', {
   query: { tag: categoryName.value },
   lazy: true,
   server: false
@@ -132,6 +131,6 @@ const getImageUrl = (path) => {
   // Если путь уже полный (начинается с http), возвращаем как есть
   if (path.startsWith('http')) return path
   // Если путь короткий (начинается с /media/...), добавляем адрес Django
-  return `http://127.0.0.1:8000${path}`
+  return `https://polinchi-backend.onrender.com${path}`
 }
 </script>

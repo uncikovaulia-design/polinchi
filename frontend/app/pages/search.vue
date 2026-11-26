@@ -193,7 +193,7 @@ const performSearch = async () => {
 
   try {
     // Отправляем запрос к Django. Параметр search фильтрует посты по названию и тексту
-    const data = await $fetch(`http://127.0.0.1:8000/api/posts/?search=${searchQuery.value}`)
+    const data = await $fetch(`https://polinchi-backend.onrender.com/api/posts/?search=${searchQuery.value}`)
     results.value = data.results || data // Обрабатываем пагинацию
   } catch (error) {
     console.error('Ошибка поиска:', error)
@@ -207,7 +207,7 @@ const performSearch = async () => {
 const getImageUrl = (path) => {
   if (!path) return null
   if (path.startsWith('http')) return path
-  return `http://127.0.0.1:8000${path}`
+  return `https://polinchi-backend.onrender.com${path}`
 }
 </script>
 

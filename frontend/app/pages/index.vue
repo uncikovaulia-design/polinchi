@@ -176,7 +176,7 @@
 <script setup>
 import { useAuth } from '~/composables/useAuth'
 const { token, username, logout } = useAuth()
-const { data: postsData, pending } = await useFetch('http://127.0.0.1:8000/api/posts/', {
+const { data: postsData, pending } = await useFetch('https://polinchi-backend.onrender.com/api/posts/', {
   lazy: true,
   server: false
 })

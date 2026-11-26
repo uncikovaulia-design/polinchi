@@ -102,7 +102,7 @@ const handleRegister = async () => {
   success.value = ''
   
   try {
-    await $fetch('http://127.0.0.1:8000/api/register/', {
+    await $fetch('https://polinchi-backend.onrender.com/api/register/', {
       method: 'POST',
       body: form.value
     })

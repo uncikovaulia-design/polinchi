@@ -4,7 +4,7 @@ export const useAuth = () => {
   const username = useState('username', () => process.client ? localStorage.getItem('username') : null)
 
   const login = async (user, pass) => {
-    const response = await $fetch('http://127.0.0.1:8000/api/token/', {
+    const response = await $fetch('https://polinchi-backend.onrender.com/api/token/', {
       method: 'POST',
       body: { username: user, password: pass }
     })

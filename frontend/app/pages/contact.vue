@@ -134,7 +134,7 @@ const sendMessage = async () => {
 
   try {
     // Отправляем POST-запрос на наш Django API
-    await $fetch('http://127.0.0.1:8000/api/contact/', {
+    await $fetch('https://polinchi-backend.onrender.com/api/contact/', {
       method: 'POST',
       body: form.value
     })
