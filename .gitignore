@@ -1,0 +1,19 @@
+# Python
+myvenv/
+__pycache__/
+*.pyc
+db.sqlite3
+
+# Node
+node_modules/
+.nuxt/
+.output/
+
+# Docker
+.docker/
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
