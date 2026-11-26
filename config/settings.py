@@ -135,10 +135,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-]
+CORS_ALLOW_ALL_ORIGINS = True
 # Настройки для картинок
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
