@@ -3,82 +3,22 @@
     <!-- ШАПКА САЙТА -->
     <header class="border-bottom bg-white">
       <div class="container py-3 d-flex justify-content-between align-items-center">
+        
         <!-- Локация -->
         <div class="location text-uppercase d-flex align-items-center hover-zoom" style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; letter-spacing: 1px; width: 180px; white-space: nowrap; cursor: default;">
           <i class="bi bi-geo-alt-fill me-2"></i> Россия
         </div>
         
-       <!-- Логотип -->
+        <!-- Логотип -->
         <div class="logo d-flex justify-content-center align-items-center gap-3">
             <h1 class="mb-0" style="font-family: 'Cormorant Garamond', serif; letter-spacing: 4px; font-weight: normal; font-size: 4rem;">POLINCHI</h1>
             <img src="/img/logo.png" alt="logo" style="height: 80px;">
         </div>
         
-                      <!-- Правая часть: Поиск, Кнопка и Иконки -->
+        <!-- Правая часть: Поиск, Кнопка и Иконки -->
         <div class="d-flex align-items-center justify-content-end gap-3" style="width: 280px;">
           
-          <!-- Иконка поиска (ведет на страницу /search) -->
-          <NuxtLink to="/search" class="text-dark text-decoration-none hover-zoom" style="font-size: 1.2rem;">
-            <i class="bi bi-search"></i>
-          </NuxtLink>
-
-          <!-- Кнопка "Написать нам" -->
-          <NuxtLink to="/contact" class="text-dark text-decoration-none text-uppercase hover-zoom ms-2" style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; letter-spacing: 1.5px; white-space: nowrap;">
-            Написать нам
-          </NuxtLink>
-
-                    <!-- Иконки профиля и сумки -->
-          <div class="icons d-flex gap-3 align-items-center ms-2">
-            <a href="#" class="text-dark text-decoration-none header-icon hover-zoom">
-              <i class="bi bi-bag"></i>
-            </a>
-            
-            <!-- ЕСЛИ АВТОРИЗОВАН: Показываем имя и выход -->
-            <div v-if="token" class="d-flex align-items-center gap-2">
-              <span class="text-dark" style="font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;">{{ username }}</span>
-              <button @click="logout" class="btn btn-sm btn-outline-dark rounded-0" style="font-size: 0.7rem;">Выход</button>
-            </div>
-            
-                        <!-- ЕСЛИ НЕ АВТОРИЗОВАН: Показываем иконку человечка -->
-             <NuxtLink v-else to="/login" class="text-dark text-decoration-none header-icon hover-zoom">
-              <i class="bi bi-person"></i>
-            </NuxtLink>
-
-            <!-- ЕСЛИ АВТОРИЗОВАН: Иконка ведет в кабинет -->
-            <NuxtLink v-if="token" to="/profile" class="text-dark text-decoration-none header-icon hover-zoom" title="Личный кабинет">
-              <i class="bi bi-person-check"></i> <!-- Галочка вместо просто человечка -->
-            </NuxtLink>
-          </div>
-          
-        </div>
-      </div>
-
-      <!-- Нижняя строка: Меню -->
-      <nav class="container-fluid pb-3 d-flex justify-content-center" style="gap: 9rem; font-size: 1.1rem; letter-spacing: 1.5px; font-family: 'Cormorant Garamond', sans-serif;">
-          <a href="#" class="text-dark text-decoration-none text-uppercase hover-zoom">новинки</a>
-          <a href="#" class="text-dark text-decoration-none text-uppercase hover-zoom">каталог</a>
-          <a href="#" class="text-dark text-decoration-none text-uppercase hover-zoom">золото</a>
-          <a href="#" class="text-dark text-decoration-none text-uppercase hover-zoom">серебро</a>
-          <a href="#" class="text-dark text-decoration-none text-uppercase hover-zoom">для мужчин</a>
-          <a href="#" class="text-dark text-decoration-none text-uppercase hover-zoom">скидки</a>
-      </nav>
-    </header>
-      <div class="container py-3 d-flex justify-content-between align-items-center">
-        <!-- Локация -->
-        <div class="location text-uppercase d-flex align-items-center hover-zoom" style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; letter-spacing: 1px; width: 180px; white-space: nowrap; cursor: default;">
-          <i class="bi bi-geo-alt-fill me-2"></i> Россия
-        </div>
-        
-       <!-- Логотип -->
-        <div class="logo d-flex justify-content-center align-items-center gap-3">
-            <h1 class="mb-0" style="font-family: 'Cormorant Garamond', serif; letter-spacing: 4px; font-weight: normal; font-size: 4rem;">POLINCHI</h1>
-            <img src="/img/logo.png" alt="logo" style="height: 80px;">
-        </div>
-        
-                      <!-- Правая часть: Поиск, Кнопка и Иконки -->
-        <div class="d-flex align-items-center justify-content-end gap-3" style="width: 280px;">
-          
-          <!-- Иконка поиска (ведет на страницу /search) -->
+          <!-- Иконка поиска -->
           <NuxtLink to="/search" class="text-dark text-decoration-none hover-zoom" style="font-size: 1.2rem;">
             <i class="bi bi-search"></i>
           </NuxtLink>
@@ -93,9 +33,20 @@
             <a href="#" class="text-dark text-decoration-none header-icon hover-zoom">
               <i class="bi bi-bag"></i>
             </a>
-            <a href="#" class="text-dark text-decoration-none header-icon hover-zoom">
+            
+            <!-- Если авторизован: имя и выход -->
+            <div v-if="token" class="d-flex align-items-center gap-2">
+              <span class="text-dark" style="font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;">{{ username }}</span>
+              <button @click="logout" class="btn btn-sm btn-outline-dark rounded-0" style="font-size: 0.7rem;">Выход</button>
+              <NuxtLink to="/profile" class="text-dark text-decoration-none header-icon hover-zoom" title="Личный кабинет">
+                <i class="bi bi-person-check"></i>
+              </NuxtLink>
+            </div>
+            
+            <!-- Если не авторизован: иконка человечка -->
+            <NuxtLink v-else to="/login" class="text-dark text-decoration-none header-icon hover-zoom">
               <i class="bi bi-person"></i>
-            </a>
+            </NuxtLink>
           </div>
           
         </div>
@@ -172,19 +123,22 @@
       </div>
     </div>
 
-   <footer class="text-center py-5 border-top bg-white">
+    <!-- ПОДВАЛ -->
+    <footer class="text-center py-5 border-top bg-white">
         <p class="text-muted small mb-0">&copy; 2024 POLINCHI. Все права защищены.</p>
     </footer>
   </div>
 </template>
 
 <script setup>
+import { useAuth } from '~/composables/useAuth'
+const { token, username, logout } = useAuth()
+
 const searchQuery = ref('')
 const results = ref([])
 const loading = ref(false)
-const hasSearched = ref(false) // Флаг, чтобы не показывать "Ничего не найдено" до первого поиска
+const hasSearched = ref(false)
 
-// Функция поиска
 const performSearch = async () => {
   if (!searchQuery.value.trim()) return
 
@@ -192,9 +146,8 @@ const performSearch = async () => {
   hasSearched.value = true
 
   try {
-    // Отправляем запрос к Django. Параметр search фильтрует посты по названию и тексту
     const data = await $fetch(`https://polinchi-backend.onrender.com/api/posts/?search=${searchQuery.value}`)
-    results.value = data.results || data // Обрабатываем пагинацию
+    results.value = data.results || data
   } catch (error) {
     console.error('Ошибка поиска:', error)
     results.value = []
@@ -203,7 +156,6 @@ const performSearch = async () => {
   }
 }
 
-// Функция для картинок
 const getImageUrl = (path) => {
   if (!path) return null
   if (path.startsWith('http')) return path
